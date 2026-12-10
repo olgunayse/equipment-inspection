@@ -1,0 +1,4 @@
+# only needed to retrain: python training/train.py
+scikit-learn>=1.4
+pandas>=2.0
+numpy>=1.26

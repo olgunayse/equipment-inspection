@@ -1,0 +1,803 @@
+{
+  "dataset": {
+    "rows": 10000,
+    "failures": 339,
+    "failure_rate": 0.0339
+  },
+  "split": {
+    "test_size": 0.2,
+    "stratified": true,
+    "random_state": 42,
+    "train_rows": 8000,
+    "train_failures": 271,
+    "test_rows": 2000,
+    "test_failures": 68
+  },
+  "inputs_typed": [
+    "air",
+    "proc",
+    "speed",
+    "torque",
+    "wear",
+    "type"
+  ],
+  "engineered": {
+    "power": "speed * torque * 2*pi / 60 (W)",
+    "tdiff": "proc - air (K)",
+    "strain": "wear * torque (min*N*m)"
+  },
+  "excluded": [
+    "UDI",
+    "Product ID",
+    "TWF",
+    "HDF",
+    "PWF",
+    "OSF",
+    "RNF"
+  ],
+  "selection_rule": "Out-of-fold probabilities from 5-fold stratified CV on the training split. For each candidate, the threshold with the highest F2 (0.05-0.95, step 0.01) is found; the candidate with the highest out-of-fold F2 at its own threshold is selected. The test split is scored once, after both choices are fixed.",
+  "candidates": {
+    "rf_project01_features": {
+      "features": [
+        "air",
+        "proc",
+        "speed",
+        "torque",
+        "wear",
+        "type_L",
+        "type_M",
+        "type_H"
+      ],
+      "cv_average_precision": 0.6962,
+      "cv_at_0.50": {
+        "precision": 0.668,
+        "recall": 0.6384,
+        "f1": 0.6528,
+        "f2": 0.6441,
+        "tp": 173,
+        "fp": 86,
+        "fn": 98,
+        "tn": 7643,
+        "flags": 259
+      },
+      "tuned_threshold": 0.37,
+      "cv_at_tuned": {
+        "precision": 0.5661,
+        "recall": 0.7897,
+        "f1": 0.6595,
+        "f2": 0.7319,
+        "tp": 214,
+        "fp": 164,
+        "fn": 57,
+        "tn": 7565,
+        "flags": 378
+      },
+      "cv_curve": [
+        {
+          "t": 0.05,
+          "precision": 0.1666,
+          "recall": 0.9668,
+          "f2": 0.493,
+          "flags": 1573
+        },
+        {
+          "t": 0.1,
+          "precision": 0.2404,
+          "recall": 0.9446,
+          "f2": 0.5956,
+          "flags": 1065
+        },
+        {
+          "t": 0.15,
+          "precision": 0.2961,
+          "recall": 0.9188,
+          "f2": 0.6468,
+          "flags": 841
+        },
+        {
+          "t": 0.2,
+          "precision": 0.3438,
+          "recall": 0.8856,
+          "f2": 0.6734,
+          "flags": 698
+        },
+        {
+          "t": 0.25,
+          "precision": 0.4045,
+          "recall": 0.8598,
+          "f2": 0.7018,
+          "flags": 576
+        },
+        {
+          "t": 0.3,
+          "precision": 0.4729,
+          "recall": 0.8376,
+          "f2": 0.7257,
+          "flags": 480
+        },
+        {
+          "t": 0.35,
+          "precision": 0.5348,
+          "recall": 0.7934,
+          "f2": 0.7234,
+          "flags": 402
+        },
+        {
+          "t": 0.4,
+          "precision": 0.5831,
+          "recall": 0.7638,
+          "f2": 0.7192,
+          "flags": 355
+        },
+        {
+          "t": 0.45,
+          "precision": 0.607,
+          "recall": 0.7011,
+          "f2": 0.68,
+          "flags": 313
+        },
+        {
+          "t": 0.5,
+          "precision": 0.668,
+          "recall": 0.6384,
+          "f2": 0.6441,
+          "flags": 259
+        },
+        {
+          "t": 0.55,
+          "precision": 0.6995,
+          "recall": 0.5498,
+          "f2": 0.5744,
+          "flags": 213
+        },
+        {
+          "t": 0.6,
+          "precision": 0.7363,
+          "recall": 0.4945,
+          "f2": 0.5292,
+          "flags": 182
+        },
+        {
+          "t": 0.65,
+          "precision": 0.7857,
+          "recall": 0.4059,
+          "f2": 0.4493,
+          "flags": 140
+        },
+        {
+          "t": 0.7,
+          "precision": 0.8411,
+          "recall": 0.3321,
+          "f2": 0.3778,
+          "flags": 107
+        },
+        {
+          "t": 0.75,
+          "precision": 0.8642,
+          "recall": 0.2583,
+          "f2": 0.3004,
+          "flags": 81
+        },
+        {
+          "t": 0.8,
+          "precision": 0.9231,
+          "recall": 0.1771,
+          "f2": 0.2113,
+          "flags": 52
+        },
+        {
+          "t": 0.85,
+          "precision": 1.0,
+          "recall": 0.1033,
+          "f2": 0.1259,
+          "flags": 28
+        },
+        {
+          "t": 0.9,
+          "precision": 1.0,
+          "recall": 0.0406,
+          "f2": 0.0502,
+          "flags": 11
+        },
+        {
+          "t": 0.95,
+          "precision": 1.0,
+          "recall": 0.0111,
+          "f2": 0.0138,
+          "flags": 3
+        }
+      ],
+      "test_at_0.50": {
+        "precision": 0.6351,
+        "recall": 0.6912,
+        "f1": 0.662,
+        "f2": 0.6792,
+        "tp": 47,
+        "fp": 27,
+        "fn": 21,
+        "tn": 1905,
+        "flags": 74
+      },
+      "test_at_tuned": {
+        "precision": 0.55,
+        "recall": 0.8088,
+        "f1": 0.6548,
+        "f2": 0.7392,
+        "tp": 55,
+        "fp": 45,
+        "fn": 13,
+        "tn": 1887,
+        "flags": 100
+      },
+      "test_subtypes_at_0.50": {
+        "TWF": {
+          "caught": 1,
+          "of": 10
+        },
+        "HDF": {
+          "caught": 23,
+          "of": 29
+        },
+        "PWF": {
+          "caught": 10,
+          "of": 13
+        },
+        "OSF": {
+          "caught": 15,
+          "of": 16
+        },
+        "RNF": {
+          "caught": 0,
+          "of": 0
+        },
+        "no_subtype": {
+          "caught": 0,
+          "of": 2
+        }
+      },
+      "test_subtypes_at_tuned": {
+        "TWF": {
+          "caught": 1,
+          "of": 10
+        },
+        "HDF": {
+          "caught": 27,
+          "of": 29
+        },
+        "PWF": {
+          "caught": 12,
+          "of": 13
+        },
+        "OSF": {
+          "caught": 16,
+          "of": 16
+        },
+        "RNF": {
+          "caught": 0,
+          "of": 0
+        },
+        "no_subtype": {
+          "caught": 1,
+          "of": 2
+        }
+      }
+    },
+    "logreg_engineered": {
+      "features": [
+        "air",
+        "proc",
+        "speed",
+        "torque",
+        "wear",
+        "type_L",
+        "type_M",
+        "type_H",
+        "power",
+        "tdiff",
+        "strain"
+      ],
+      "cv_average_precision": 0.4554,
+      "cv_at_0.50": {
+        "precision": 0.1615,
+        "recall": 0.8413,
+        "f1": 0.2709,
+        "f2": 0.4567,
+        "tp": 228,
+        "fp": 1184,
+        "fn": 43,
+        "tn": 6545,
+        "flags": 1412
+      },
+      "tuned_threshold": 0.8,
+      "cv_at_tuned": {
+        "precision": 0.3347,
+        "recall": 0.6199,
+        "f1": 0.4347,
+        "f2": 0.5296,
+        "tp": 168,
+        "fp": 334,
+        "fn": 103,
+        "tn": 7395,
+        "flags": 502
+      },
+      "cv_curve": [
+        {
+          "t": 0.05,
+          "precision": 0.0494,
+          "recall": 0.9963,
+          "f2": 0.2062,
+          "flags": 5464
+        },
+        {
+          "t": 0.1,
+          "precision": 0.0612,
+          "recall": 0.9852,
+          "f2": 0.2451,
+          "flags": 4362
+        },
+        {
+          "t": 0.15,
+          "precision": 0.0707,
+          "recall": 0.9594,
+          "f2": 0.2729,
+          "flags": 3680
+        },
+        {
+          "t": 0.2,
+          "precision": 0.082,
+          "recall": 0.9483,
+          "f2": 0.3045,
+          "flags": 3136
+        },
+        {
+          "t": 0.25,
+          "precision": 0.0941,
+          "recall": 0.9373,
+          "f2": 0.3356,
+          "flags": 2700
+        },
+        {
+          "t": 0.3,
+          "precision": 0.1061,
+          "recall": 0.9299,
+          "f2": 0.3642,
+          "flags": 2376
+        },
+        {
+          "t": 0.35,
+          "precision": 0.1178,
+          "recall": 0.9151,
+          "f2": 0.3888,
+          "flags": 2105
+        },
+        {
+          "t": 0.4,
+          "precision": 0.132,
+          "recall": 0.893,
+          "f2": 0.4147,
+          "flags": 1834
+        },
+        {
+          "t": 0.45,
+          "precision": 0.1458,
+          "recall": 0.8672,
+          "f2": 0.4358,
+          "flags": 1612
+        },
+        {
+          "t": 0.5,
+          "precision": 0.1615,
+          "recall": 0.8413,
+          "f2": 0.4567,
+          "flags": 1412
+        },
+        {
+          "t": 0.55,
+          "precision": 0.1789,
+          "recall": 0.8118,
+          "f2": 0.4754,
+          "flags": 1230
+        },
+        {
+          "t": 0.6,
+          "precision": 0.1985,
+          "recall": 0.7786,
+          "f2": 0.4914,
+          "flags": 1063
+        },
+        {
+          "t": 0.65,
+          "precision": 0.2227,
+          "recall": 0.7454,
+          "f2": 0.5073,
+          "flags": 907
+        },
+        {
+          "t": 0.7,
+          "precision": 0.2513,
+          "recall": 0.7011,
+          "f2": 0.5163,
+          "flags": 756
+        },
+        {
+          "t": 0.75,
+          "precision": 0.2796,
+          "recall": 0.6458,
+          "f2": 0.5117,
+          "flags": 626
+        },
+        {
+          "t": 0.8,
+          "precision": 0.3347,
+          "recall": 0.6199,
+          "f2": 0.5296,
+          "flags": 502
+        },
+        {
+          "t": 0.85,
+          "precision": 0.3856,
+          "recall": 0.5535,
+          "f2": 0.5092,
+          "flags": 389
+        },
+        {
+          "t": 0.9,
+          "precision": 0.4593,
+          "recall": 0.4576,
+          "f2": 0.4579,
+          "flags": 270
+        },
+        {
+          "t": 0.95,
+          "precision": 0.5926,
+          "recall": 0.2952,
+          "f2": 0.3281,
+          "flags": 135
+        }
+      ],
+      "test_at_0.50": {
+        "precision": 0.1802,
+        "recall": 0.8824,
+        "f1": 0.2993,
+        "f2": 0.4959,
+        "tp": 60,
+        "fp": 273,
+        "fn": 8,
+        "tn": 1659,
+        "flags": 333
+      },
+      "test_at_tuned": {
+        "precision": 0.3694,
+        "recall": 0.6029,
+        "f1": 0.4581,
+        "f2": 0.5352,
+        "tp": 41,
+        "fp": 70,
+        "fn": 27,
+        "tn": 1862,
+        "flags": 111
+      },
+      "test_subtypes_at_0.50": {
+        "TWF": {
+          "caught": 6,
+          "of": 10
+        },
+        "HDF": {
+          "caught": 28,
+          "of": 29
+        },
+        "PWF": {
+          "caught": 12,
+          "of": 13
+        },
+        "OSF": {
+          "caught": 16,
+          "of": 16
+        },
+        "RNF": {
+          "caught": 0,
+          "of": 0
+        },
+        "no_subtype": {
+          "caught": 0,
+          "of": 2
+        }
+      },
+      "test_subtypes_at_tuned": {
+        "TWF": {
+          "caught": 2,
+          "of": 10
+        },
+        "HDF": {
+          "caught": 20,
+          "of": 29
+        },
+        "PWF": {
+          "caught": 10,
+          "of": 13
+        },
+        "OSF": {
+          "caught": 11,
+          "of": 16
+        },
+        "RNF": {
+          "caught": 0,
+          "of": 0
+        },
+        "no_subtype": {
+          "caught": 0,
+          "of": 2
+        }
+      }
+    },
+    "rf_engineered": {
+      "features": [
+        "air",
+        "proc",
+        "speed",
+        "torque",
+        "wear",
+        "type_L",
+        "type_M",
+        "type_H",
+        "power",
+        "tdiff",
+        "strain"
+      ],
+      "cv_average_precision": 0.8887,
+      "cv_at_0.50": {
+        "precision": 0.9253,
+        "recall": 0.8229,
+        "f1": 0.8711,
+        "f2": 0.8415,
+        "tp": 223,
+        "fp": 18,
+        "fn": 48,
+        "tn": 7711,
+        "flags": 241
+      },
+      "tuned_threshold": 0.38,
+      "cv_at_tuned": {
+        "precision": 0.8419,
+        "recall": 0.845,
+        "f1": 0.8435,
+        "f2": 0.8444,
+        "tp": 229,
+        "fp": 43,
+        "fn": 42,
+        "tn": 7686,
+        "flags": 272
+      },
+      "cv_curve": [
+        {
+          "t": 0.05,
+          "precision": 0.2425,
+          "recall": 0.952,
+          "f2": 0.6006,
+          "flags": 1064
+        },
+        {
+          "t": 0.1,
+          "precision": 0.3303,
+          "recall": 0.9373,
+          "f2": 0.6854,
+          "flags": 769
+        },
+        {
+          "t": 0.15,
+          "precision": 0.4168,
+          "recall": 0.8967,
+          "f2": 0.7289,
+          "flags": 583
+        },
+        {
+          "t": 0.2,
+          "precision": 0.514,
+          "recall": 0.8782,
+          "f2": 0.7692,
+          "flags": 463
+        },
+        {
+          "t": 0.25,
+          "precision": 0.6164,
+          "recall": 0.8598,
+          "f2": 0.7969,
+          "flags": 378
+        },
+        {
+          "t": 0.3,
+          "precision": 0.7099,
+          "recall": 0.8487,
+          "f2": 0.8168,
+          "flags": 324
+        },
+        {
+          "t": 0.35,
+          "precision": 0.7958,
+          "recall": 0.8487,
+          "f2": 0.8376,
+          "flags": 289
+        },
+        {
+          "t": 0.4,
+          "precision": 0.8566,
+          "recall": 0.8376,
+          "f2": 0.8414,
+          "flags": 265
+        },
+        {
+          "t": 0.45,
+          "precision": 0.8964,
+          "recall": 0.8303,
+          "f2": 0.8427,
+          "flags": 251
+        },
+        {
+          "t": 0.5,
+          "precision": 0.9253,
+          "recall": 0.8229,
+          "f2": 0.8415,
+          "flags": 241
+        },
+        {
+          "t": 0.55,
+          "precision": 0.9391,
+          "recall": 0.797,
+          "f2": 0.8219,
+          "flags": 230
+        },
+        {
+          "t": 0.6,
+          "precision": 0.9541,
+          "recall": 0.7675,
+          "f2": 0.7988,
+          "flags": 218
+        },
+        {
+          "t": 0.65,
+          "precision": 0.9657,
+          "recall": 0.7269,
+          "f2": 0.7648,
+          "flags": 204
+        },
+        {
+          "t": 0.7,
+          "precision": 0.9779,
+          "recall": 0.6531,
+          "f2": 0.6996,
+          "flags": 181
+        },
+        {
+          "t": 0.75,
+          "precision": 0.9878,
+          "recall": 0.5978,
+          "f2": 0.649,
+          "flags": 164
+        },
+        {
+          "t": 0.8,
+          "precision": 0.9928,
+          "recall": 0.5092,
+          "f2": 0.5642,
+          "flags": 139
+        },
+        {
+          "t": 0.85,
+          "precision": 0.9913,
+          "recall": 0.4207,
+          "f2": 0.4754,
+          "flags": 115
+        },
+        {
+          "t": 0.9,
+          "precision": 1.0,
+          "recall": 0.2878,
+          "f2": 0.3356,
+          "flags": 78
+        },
+        {
+          "t": 0.95,
+          "precision": 1.0,
+          "recall": 0.1144,
+          "f2": 0.139,
+          "flags": 31
+        }
+      ],
+      "test_at_0.50": {
+        "precision": 0.918,
+        "recall": 0.8235,
+        "f1": 0.8682,
+        "f2": 0.8408,
+        "tp": 56,
+        "fp": 5,
+        "fn": 12,
+        "tn": 1927,
+        "flags": 61
+      },
+      "test_at_tuned": {
+        "precision": 0.8056,
+        "recall": 0.8529,
+        "f1": 0.8286,
+        "f2": 0.843,
+        "tp": 58,
+        "fp": 14,
+        "fn": 10,
+        "tn": 1918,
+        "flags": 72
+      },
+      "test_subtypes_at_0.50": {
+        "TWF": {
+          "caught": 2,
+          "of": 10
+        },
+        "HDF": {
+          "caught": 28,
+          "of": 29
+        },
+        "PWF": {
+          "caught": 12,
+          "of": 13
+        },
+        "OSF": {
+          "caught": 16,
+          "of": 16
+        },
+        "RNF": {
+          "caught": 0,
+          "of": 0
+        },
+        "no_subtype": {
+          "caught": 0,
+          "of": 2
+        }
+      },
+      "test_subtypes_at_tuned": {
+        "TWF": {
+          "caught": 2,
+          "of": 10
+        },
+        "HDF": {
+          "caught": 29,
+          "of": 29
+        },
+        "PWF": {
+          "caught": 13,
+          "of": 13
+        },
+        "OSF": {
+          "caught": 16,
+          "of": 16
+        },
+        "RNF": {
+          "caught": 0,
+          "of": 0
+        },
+        "no_subtype": {
+          "caught": 0,
+          "of": 2
+        }
+      },
+      "feature_importance": {
+        "torque": 0.206,
+        "speed": 0.1906,
+        "power": 0.1831,
+        "wear": 0.1381,
+        "strain": 0.114,
+        "tdiff": 0.0912,
+        "air": 0.0429,
+        "proc": 0.0254,
+        "type_M": 0.0043,
+        "type_L": 0.0031,
+        "type_H": 0.0012
+      }
+    }
+  },
+  "selected": "rf_engineered",
+  "threshold": 0.38,
+  "tool_wear_failures_train": {
+    "count": 36,
+    "wear_min": 203,
+    "wear_max": 253,
+    "non_failures_in_same_wear_range": 427
+  }
+}

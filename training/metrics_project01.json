@@ -1,0 +1,84 @@
+{
+  "dataset": {
+    "rows": 10000,
+    "failures": 339,
+    "failure_rate": 0.0339
+  },
+  "split": {
+    "test_size": 0.2,
+    "stratified": true,
+    "random_state": 42,
+    "train_rows": 8000,
+    "train_failures": 271,
+    "test_rows": 2000,
+    "test_failures": 68
+  },
+  "features": [
+    "air",
+    "proc",
+    "speed",
+    "torque",
+    "wear",
+    "type_L",
+    "type_M",
+    "type_H"
+  ],
+  "excluded": [
+    "UDI",
+    "Product ID",
+    "TWF",
+    "HDF",
+    "PWF",
+    "OSF",
+    "RNF"
+  ],
+  "threshold": 0.5,
+  "models": {
+    "logistic_regression": {
+      "cv_train_5fold": {
+        "precision": 0.1374,
+        "recall": 0.8044,
+        "f1": 0.2346
+      },
+      "cv_f1_std": 0.0098,
+      "test": {
+        "precision": 0.1421,
+        "recall": 0.8235,
+        "f1": 0.2424,
+        "tp": 56,
+        "fp": 338,
+        "fn": 12,
+        "tn": 1594
+      }
+    },
+    "random_forest": {
+      "cv_train_5fold": {
+        "precision": 0.6703,
+        "recall": 0.6386,
+        "f1": 0.6526
+      },
+      "cv_f1_std": 0.0445,
+      "test": {
+        "precision": 0.6351,
+        "recall": 0.6912,
+        "f1": 0.662,
+        "tp": 47,
+        "fp": 27,
+        "fn": 21,
+        "tn": 1905
+      },
+      "feature_importance": {
+        "speed": 0.3227,
+        "torque": 0.2871,
+        "wear": 0.2018,
+        "air": 0.102,
+        "proc": 0.0671,
+        "type_L": 0.0095,
+        "type_M": 0.0068,
+        "type_H": 0.0032
+      }
+    }
+  },
+  "selected": "random_forest",
+  "selection_rule": "highest mean failure-class F1 in 5-fold stratified CV on the training split"
+}

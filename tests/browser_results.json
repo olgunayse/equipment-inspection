@@ -1,0 +1,344 @@
+{
+ "offline": {
+  "threshold_label": "Flag at 38%",
+  "initial": {
+   "prob": "72.2% chance",
+   "flag": "Flag for inspection",
+   "src": "In-browser model",
+   "power": "2,436W",
+   "status": "Below reference range",
+   "top_mover": "Torque\n12.8 N·m · baseline 40.0 N·m\n+72.2 pts",
+   "sweep_text": "With the other readings held where they are, moving torque across 3–77 N·m gives estimates from 0.0% to 88.1%. It crosses the 38% flag line near 16.6, 50.3 N·m. The dot is the current value (72.2%).",
+   "compare": "Low torque preset 72.2% | Now 72.2% | Same readings as Low torque preset. Change a reading to compare."
+  },
+  "preset_low": {
+   "prob": "72.2% chance",
+   "flag": "Flag for inspection",
+   "src": "In-browser model",
+   "power": "2,436W",
+   "status": "Below reference range",
+   "top_mover": "Torque\n12.8 N·m · baseline 40.0 N·m\n+72.2 pts",
+   "sweep_text": "With the other readings held where they are, moving torque across 3–77 N·m gives estimates from 0.0% to 88.1%. It crosses the 38% flag line near 16.6, 50.3 N·m. The dot is the current value (72.2%).",
+   "compare": "Low torque preset 72.2% | Now 72.2% | Same readings as Low torque preset. Change a reading to compare."
+  },
+  "preset_baseline": {
+   "prob": "0.0% chance",
+   "flag": "Not flagged",
+   "src": "In-browser model",
+   "power": "6,442W",
+   "status": "Within reference range",
+   "top_mover": "Air temperature\n298.1 K (same as baseline)\nno change",
+   "sweep_text": "With the other readings held where they are, moving torque across 3–77 N·m gives estimates from 0.0% to 89.0%. It crosses the 38% flag line near 16.6, 56.0 N·m. The dot is the current value (0.0%).",
+   "compare": "Baseline preset 0.0% | Now 0.0% | Same readings as Baseline preset. Change a reading to compare."
+  },
+  "preset_high": {
+   "prob": "34.1% chance",
+   "flag": "Not flagged",
+   "src": "In-browser model",
+   "power": "8,985W",
+   "status": "Above reference range",
+   "top_mover": "Rotational speed\n1,320 rpm · baseline 1,538 rpm\n−52.1 pts",
+   "sweep_text": "With the other readings held where they are, moving torque across 3–77 N·m gives estimates from 0.0% to 95.4%. It crosses the 38% flag line near 14.1, 65.1 N·m. The dot is the current value (34.1%).",
+   "compare": "High torque preset 34.1% | Now 34.1% | Same readings as High torque preset. Change a reading to compare."
+  },
+  "manual": {
+   "prob": "87.9% chance",
+   "flag": "Flag for inspection",
+   "src": "In-browser model",
+   "power": "8,796W",
+   "status": "Above reference range",
+   "top_mover": "Tool wear\n220 min · baseline 0 min\n+72.6 pts",
+   "sweep_text": "With the other readings held where they are, moving torque across 3–77 N·m gives estimates from 15.2% to 91.0%. It crosses the 38% flag line near 19.0, 44.5 N·m. The dot is the current value (87.9%).",
+   "compare": "High torque preset 34.1% | Now 87.9% | Changed: air temperature, process temperature, rotational speed, torque, tool wear. Estimate rose 53.8 points and is now flagged."
+  },
+  "pinned_then_wear_100": {
+   "prob": "22.5% chance",
+   "flag": "Not flagged",
+   "src": "In-browser model",
+   "power": "8,796W",
+   "status": "Above reference range",
+   "top_mover": "Rotational speed\n1,400 rpm · baseline 1,538 rpm\n−22.1 pts",
+   "sweep_text": "With the other readings held where they are, moving torque across 3–77 N·m gives estimates from 2.0% to 77.2%. It crosses the 38% flag line near 24.0, 61.0 N·m. The dot is the current value (22.5%).",
+   "compare": "Pinned 87.9% | Now 22.5% | Changed: tool wear. Estimate fell 65.5 points and is no longer flagged."
+  },
+  "manual_sweep_wear": "With the other readings held where they are, moving tool wear across 0–260 minutes gives estimates from 13.4% to 88.0%. It crosses the 38% flag line near 169 minutes. The dot is the current value (87.9%).",
+  "invalid_torque": {
+   "prob": "–no estimate",
+   "flag": "Check the readings",
+   "src": "In-browser model",
+   "power": "–W",
+   "status": "Waiting for valid speed and torque",
+   "top_mover": "No explanation until every reading is inside its allowed range.",
+   "sweep_text": "",
+   "compare": "Pinned 87.9% | Now – | Fix the readings to compare."
+  },
+  "invalid_torque_err": "Must be 3–77 N·m",
+  "empty_air": {
+   "prob": "–no estimate",
+   "flag": "Check the readings",
+   "src": "In-browser model",
+   "power": "8,796W",
+   "status": "Above reference range",
+   "top_mover": "No explanation until every reading is inside its allowed range.",
+   "sweep_text": "",
+   "compare": "Pinned 87.9% | Now – | Fix the readings to compare."
+  },
+  "empty_air_err": "Enter a number",
+  "recovered": {
+   "prob": "87.9% chance",
+   "flag": "Flag for inspection",
+   "src": "In-browser model",
+   "power": "8,796W",
+   "status": "Above reference range",
+   "top_mover": "Tool wear\n220 min · baseline 0 min\n+72.6 pts",
+   "sweep_text": "With the other readings held where they are, moving tool wear across 0–260 minutes gives estimates from 13.4% to 88.0%. It crosses the 38% flag line near 169 minutes. The dot is the current value (87.9%).",
+   "compare": "Pinned 87.9% | Now 87.9% | Same readings as Pinned. Change a reading to compare."
+  },
+  "range_edges": {
+   "prob": "77.3% chance",
+   "flag": "Flag for inspection",
+   "src": "In-browser model",
+   "power": "911W",
+   "status": "Below reference range",
+   "top_mover": "Torque\n3.0 N·m · baseline 40.0 N·m\n+46.6 pts",
+   "sweep_text": "With the other readings held where they are, moving tool wear across 0–260 minutes gives estimates from 77.3% to 95.5%. It stays above the flag line. The dot is the current value (77.3%).",
+   "compare": "Pinned 87.9% | Now 77.3% | Changed: air temperature, process temperature, rotational speed, torque, tool wear. Estimate fell 10.7 points."
+  },
+  "browser_parity_maxdiff": 5.000000000039695e-07,
+  "browser_parity_flips": 0,
+  "page_errors": []
+ },
+ "api": {
+  "threshold_label": "Flag at 38%",
+  "initial": {
+   "prob": "72.2% chance",
+   "flag": "Flag for inspection",
+   "src": "FastAPI · /api/predict",
+   "power": "2,436W",
+   "status": "Below reference range",
+   "top_mover": "Torque\n12.8 N·m · baseline 40.0 N·m\n+72.2 pts",
+   "sweep_text": "With the other readings held where they are, moving torque across 3–77 N·m gives estimates from 0.0% to 88.1%. It crosses the 38% flag line near 16.6, 50.3 N·m. The dot is the current value (72.2%).",
+   "compare": "Low torque preset 72.2% | Now 72.2% | Same readings as Low torque preset. Change a reading to compare."
+  },
+  "preset_low": {
+   "prob": "72.2% chance",
+   "flag": "Flag for inspection",
+   "src": "FastAPI · /api/predict",
+   "power": "2,436W",
+   "status": "Below reference range",
+   "top_mover": "Torque\n12.8 N·m · baseline 40.0 N·m\n+72.2 pts",
+   "sweep_text": "With the other readings held where they are, moving torque across 3–77 N·m gives estimates from 0.0% to 88.1%. It crosses the 38% flag line near 16.6, 50.3 N·m. The dot is the current value (72.2%).",
+   "compare": "Low torque preset 72.2% | Now 72.2% | Same readings as Low torque preset. Change a reading to compare."
+  },
+  "preset_baseline": {
+   "prob": "0.0% chance",
+   "flag": "Not flagged",
+   "src": "FastAPI · /api/predict",
+   "power": "6,442W",
+   "status": "Within reference range",
+   "top_mover": "Air temperature\n298.1 K (same as baseline)\nno change",
+   "sweep_text": "With the other readings held where they are, moving torque across 3–77 N·m gives estimates from 0.0% to 89.0%. It crosses the 38% flag line near 16.6, 56.0 N·m. The dot is the current value (0.0%).",
+   "compare": "Baseline preset 0.0% | Now 0.0% | Same readings as Baseline preset. Change a reading to compare."
+  },
+  "preset_high": {
+   "prob": "34.1% chance",
+   "flag": "Not flagged",
+   "src": "FastAPI · /api/predict",
+   "power": "8,985W",
+   "status": "Above reference range",
+   "top_mover": "Rotational speed\n1,320 rpm · baseline 1,538 rpm\n−52.1 pts",
+   "sweep_text": "With the other readings held where they are, moving torque across 3–77 N·m gives estimates from 0.0% to 95.4%. It crosses the 38% flag line near 14.1, 65.1 N·m. The dot is the current value (34.1%).",
+   "compare": "High torque preset 34.1% | Now 34.1% | Same readings as High torque preset. Change a reading to compare."
+  },
+  "manual": {
+   "prob": "87.9% chance",
+   "flag": "Flag for inspection",
+   "src": "FastAPI · /api/predict",
+   "power": "8,796W",
+   "status": "Above reference range",
+   "top_mover": "Tool wear\n220 min · baseline 0 min\n+72.6 pts",
+   "sweep_text": "With the other readings held where they are, moving torque across 3–77 N·m gives estimates from 15.2% to 91.0%. It crosses the 38% flag line near 19.0, 44.5 N·m. The dot is the current value (87.9%).",
+   "compare": "High torque preset 34.1% | Now 87.9% | Changed: air temperature, process temperature, rotational speed, torque, tool wear. Estimate rose 53.8 points and is now flagged."
+  },
+  "pinned_then_wear_100": {
+   "prob": "22.5% chance",
+   "flag": "Not flagged",
+   "src": "FastAPI · /api/predict",
+   "power": "8,796W",
+   "status": "Above reference range",
+   "top_mover": "Rotational speed\n1,400 rpm · baseline 1,538 rpm\n−22.1 pts",
+   "sweep_text": "With the other readings held where they are, moving torque across 3–77 N·m gives estimates from 2.0% to 77.2%. It crosses the 38% flag line near 24.0, 61.0 N·m. The dot is the current value (22.5%).",
+   "compare": "Pinned 87.9% | Now 22.5% | Changed: tool wear. Estimate fell 65.5 points and is no longer flagged."
+  },
+  "manual_sweep_wear": "With the other readings held where they are, moving tool wear across 0–260 minutes gives estimates from 13.4% to 88.0%. It crosses the 38% flag line near 169 minutes. The dot is the current value (87.9%).",
+  "invalid_torque": {
+   "prob": "–no estimate",
+   "flag": "Check the readings",
+   "src": "FastAPI · /api/predict",
+   "power": "–W",
+   "status": "Waiting for valid speed and torque",
+   "top_mover": "No explanation until every reading is inside its allowed range.",
+   "sweep_text": "",
+   "compare": "Pinned 87.9% | Now – | Fix the readings to compare."
+  },
+  "invalid_torque_err": "Must be 3–77 N·m",
+  "empty_air": {
+   "prob": "–no estimate",
+   "flag": "Check the readings",
+   "src": "FastAPI · /api/predict",
+   "power": "8,796W",
+   "status": "Above reference range",
+   "top_mover": "No explanation until every reading is inside its allowed range.",
+   "sweep_text": "",
+   "compare": "Pinned 87.9% | Now – | Fix the readings to compare."
+  },
+  "empty_air_err": "Enter a number",
+  "recovered": {
+   "prob": "87.9% chance",
+   "flag": "Flag for inspection",
+   "src": "FastAPI · /api/predict",
+   "power": "8,796W",
+   "status": "Above reference range",
+   "top_mover": "Tool wear\n220 min · baseline 0 min\n+72.6 pts",
+   "sweep_text": "With the other readings held where they are, moving tool wear across 0–260 minutes gives estimates from 13.4% to 88.0%. It crosses the 38% flag line near 169 minutes. The dot is the current value (87.9%).",
+   "compare": "Pinned 87.9% | Now 87.9% | Same readings as Pinned. Change a reading to compare."
+  },
+  "range_edges": {
+   "prob": "77.3% chance",
+   "flag": "Flag for inspection",
+   "src": "FastAPI · /api/predict",
+   "power": "911W",
+   "status": "Below reference range",
+   "top_mover": "Torque\n3.0 N·m · baseline 40.0 N·m\n+46.6 pts",
+   "sweep_text": "With the other readings held where they are, moving tool wear across 0–260 minutes gives estimates from 77.3% to 95.5%. It stays above the flag line. The dot is the current value (77.3%).",
+   "compare": "Pinned 87.9% | Now 77.3% | Changed: air temperature, process temperature, rotational speed, torque, tool wear. Estimate fell 10.7 points."
+  },
+  "browser_parity_maxdiff": 5.000000000039695e-07,
+  "browser_parity_flips": 0,
+  "page_errors": []
+ },
+ "pages": {
+  "threshold_label": "Flag at 38%",
+  "initial": {
+   "prob": "72.2% chance",
+   "flag": "Flag for inspection",
+   "src": "In-browser model",
+   "power": "2,436W",
+   "status": "Below reference range",
+   "top_mover": "Torque\n12.8 N·m · baseline 40.0 N·m\n+72.2 pts",
+   "sweep_text": "With the other readings held where they are, moving torque across 3–77 N·m gives estimates from 0.0% to 88.1%. It crosses the 38% flag line near 16.6, 50.3 N·m. The dot is the current value (72.2%).",
+   "compare": "Low torque preset 72.2% | Now 72.2% | Same readings as Low torque preset. Change a reading to compare."
+  },
+  "preset_low": {
+   "prob": "72.2% chance",
+   "flag": "Flag for inspection",
+   "src": "In-browser model",
+   "power": "2,436W",
+   "status": "Below reference range",
+   "top_mover": "Torque\n12.8 N·m · baseline 40.0 N·m\n+72.2 pts",
+   "sweep_text": "With the other readings held where they are, moving torque across 3–77 N·m gives estimates from 0.0% to 88.1%. It crosses the 38% flag line near 16.6, 50.3 N·m. The dot is the current value (72.2%).",
+   "compare": "Low torque preset 72.2% | Now 72.2% | Same readings as Low torque preset. Change a reading to compare."
+  },
+  "preset_baseline": {
+   "prob": "0.0% chance",
+   "flag": "Not flagged",
+   "src": "In-browser model",
+   "power": "6,442W",
+   "status": "Within reference range",
+   "top_mover": "Air temperature\n298.1 K (same as baseline)\nno change",
+   "sweep_text": "With the other readings held where they are, moving torque across 3–77 N·m gives estimates from 0.0% to 89.0%. It crosses the 38% flag line near 16.6, 56.0 N·m. The dot is the current value (0.0%).",
+   "compare": "Baseline preset 0.0% | Now 0.0% | Same readings as Baseline preset. Change a reading to compare."
+  },
+  "preset_high": {
+   "prob": "34.1% chance",
+   "flag": "Not flagged",
+   "src": "In-browser model",
+   "power": "8,985W",
+   "status": "Above reference range",
+   "top_mover": "Rotational speed\n1,320 rpm · baseline 1,538 rpm\n−52.1 pts",
+   "sweep_text": "With the other readings held where they are, moving torque across 3–77 N·m gives estimates from 0.0% to 95.4%. It crosses the 38% flag line near 14.1, 65.1 N·m. The dot is the current value (34.1%).",
+   "compare": "High torque preset 34.1% | Now 34.1% | Same readings as High torque preset. Change a reading to compare."
+  },
+  "manual": {
+   "prob": "87.9% chance",
+   "flag": "Flag for inspection",
+   "src": "In-browser model",
+   "power": "8,796W",
+   "status": "Above reference range",
+   "top_mover": "Tool wear\n220 min · baseline 0 min\n+72.6 pts",
+   "sweep_text": "With the other readings held where they are, moving torque across 3–77 N·m gives estimates from 15.2% to 91.0%. It crosses the 38% flag line near 19.0, 44.5 N·m. The dot is the current value (87.9%).",
+   "compare": "High torque preset 34.1% | Now 87.9% | Changed: air temperature, process temperature, rotational speed, torque, tool wear. Estimate rose 53.8 points and is now flagged."
+  },
+  "pinned_then_wear_100": {
+   "prob": "22.5% chance",
+   "flag": "Not flagged",
+   "src": "In-browser model",
+   "power": "8,796W",
+   "status": "Above reference range",
+   "top_mover": "Rotational speed\n1,400 rpm · baseline 1,538 rpm\n−22.1 pts",
+   "sweep_text": "With the other readings held where they are, moving torque across 3–77 N·m gives estimates from 2.0% to 77.2%. It crosses the 38% flag line near 24.0, 61.0 N·m. The dot is the current value (22.5%).",
+   "compare": "Pinned 87.9% | Now 22.5% | Changed: tool wear. Estimate fell 65.5 points and is no longer flagged."
+  },
+  "manual_sweep_wear": "With the other readings held where they are, moving tool wear across 0–260 minutes gives estimates from 13.4% to 88.0%. It crosses the 38% flag line near 169 minutes. The dot is the current value (87.9%).",
+  "invalid_torque": {
+   "prob": "–no estimate",
+   "flag": "Check the readings",
+   "src": "In-browser model",
+   "power": "–W",
+   "status": "Waiting for valid speed and torque",
+   "top_mover": "No explanation until every reading is inside its allowed range.",
+   "sweep_text": "",
+   "compare": "Pinned 87.9% | Now – | Fix the readings to compare."
+  },
+  "invalid_torque_err": "Must be 3–77 N·m",
+  "empty_air": {
+   "prob": "–no estimate",
+   "flag": "Check the readings",
+   "src": "In-browser model",
+   "power": "8,796W",
+   "status": "Above reference range",
+   "top_mover": "No explanation until every reading is inside its allowed range.",
+   "sweep_text": "",
+   "compare": "Pinned 87.9% | Now – | Fix the readings to compare."
+  },
+  "empty_air_err": "Enter a number",
+  "recovered": {
+   "prob": "87.9% chance",
+   "flag": "Flag for inspection",
+   "src": "In-browser model",
+   "power": "8,796W",
+   "status": "Above reference range",
+   "top_mover": "Tool wear\n220 min · baseline 0 min\n+72.6 pts",
+   "sweep_text": "With the other readings held where they are, moving tool wear across 0–260 minutes gives estimates from 13.4% to 88.0%. It crosses the 38% flag line near 169 minutes. The dot is the current value (87.9%).",
+   "compare": "Pinned 87.9% | Now 87.9% | Same readings as Pinned. Change a reading to compare."
+  },
+  "range_edges": {
+   "prob": "77.3% chance",
+   "flag": "Flag for inspection",
+   "src": "In-browser model",
+   "power": "911W",
+   "status": "Below reference range",
+   "top_mover": "Torque\n3.0 N·m · baseline 40.0 N·m\n+46.6 pts",
+   "sweep_text": "With the other readings held where they are, moving tool wear across 0–260 minutes gives estimates from 77.3% to 95.5%. It stays above the flag line. The dot is the current value (77.3%).",
+   "compare": "Pinned 87.9% | Now 77.3% | Changed: air temperature, process temperature, rotational speed, torque, tool wear. Estimate fell 10.7 points."
+  },
+  "browser_parity_maxdiff": 5.000000000039695e-07,
+  "browser_parity_flips": 0,
+  "page_errors": [],
+  "checkpoint_title": "No name yet · Motor health check"
+ },
+ "mobile": {
+  "scroll_width": 390,
+  "viewport_width": 390,
+  "result": {
+   "prob": "72.2% chance",
+   "flag": "Flag for inspection",
+   "src": "In-browser model",
+   "power": "2,436W",
+   "status": "Below reference range",
+   "top_mover": "Torque\n12.8 N·m · baseline 40.0 N·m\n+72.2 pts",
+   "sweep_text": "With the other readings held where they are, moving torque across 3–77 N·m gives estimates from 0.0% to 88.1%. It crosses the 38% flag line near 16.6, 50.3 N·m. The dot is the current value (72.2%).",
+   "compare": "Low torque preset 72.2% | Now 72.2% | Same readings as Low torque preset. Change a reading to compare."
+  }
+ }
+}
