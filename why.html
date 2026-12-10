@@ -1,0 +1,188 @@
+<!doctype html>
+<!-- Generated from index.html by tools/make_pages.py. Edit index.html, not this file. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why this estimate · Predictive Equipment Failure Detection</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M4 16 A8 8 0 0 1 20 16%22 fill=%22none%22 stroke=%22%231F5FD1%22 stroke-width=%222.5%22 stroke-linecap=%22round%22/%3E%3Cline x1=%2212%22 y1=%2216%22 x2=%228%22 y2=%2210%22 stroke=%22%230B1F3A%22 stroke-width=%222.5%22 stroke-linecap=%22round%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="why">
+
+<main class="view vb" id="view-b">
+<div class="vb-wrap">
+  <header class="vb-head">
+    <div class="vb-brand">
+      <div class="vb-logo"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16 A8 8 0 0 1 20 16" fill="none" stroke="#1F5FD1" stroke-width="2.5" stroke-linecap="round"/><line x1="12" y1="16" x2="8" y2="10" stroke="#0B1F3A" stroke-width="2.5" stroke-linecap="round"/></svg></div>
+      <span class="vb-name">Predictive Equipment Failure Detection</span>
+      <span class="vb-tag">Simulated data</span>
+    </div>
+    <nav class="vb-tabs" aria-label="Pages">
+      <a href="index.html" data-tab="check" data-go="check">Check</a>
+      <a href="why.html" data-tab="why" data-go="why">Why</a>
+      <a href="about.html" data-tab="about" data-go="about">About</a>
+    </nav>
+  </header>
+
+  <div data-page="check">
+    <h1>Put the machine on the bench</h1>
+    <p class="vb-lede">Pick a preset or change a reading. The score updates as you type.</p>
+  </div>
+  <div data-page="why">
+    <h1>Why this estimate?</h1>
+    <p class="vb-lede">For <b data-text="sampleLabel"></b>: <span data-text="f_speed"></span> rpm · <span data-text="f_torque"></span> N·m · <span data-text="f_wear"></span> min wear. Change readings on the <a href="index.html" data-go="check">Check</a> page.</p>
+  </div>
+
+  <div class="vb-row">
+    <div class="vb-main">
+    <div class="vb-stage" data-page="check">
+      <div class="vb-stage-top">
+        <span style="font-weight:600;font-size:15px;color:#13294B">Preset on the bench</span>
+        <div class="vb-seg" role="group" aria-label="Load preset">
+          <button type="button" data-sample="baseline">Baseline</button>
+          <button type="button" data-sample="low">Low torque</button>
+          <button type="button" data-sample="high">High torque</button>
+        </div>
+      </div>
+      <svg viewBox="0 0 520 280" width="100%" role="img" aria-label="Electric motor on a test bench" style="display:block;max-height:250px">
+        <rect x="20" y="246" width="480" height="18" rx="9" fill="#B9CDEB"/>
+        <rect x="80" y="214" width="56" height="36" rx="8" fill="#13294B"/><rect x="280" y="214" width="56" height="36" rx="8" fill="#13294B"/>
+        <rect x="40" y="86" width="52" height="130" rx="20" fill="#2A4B7C"/>
+        <rect x="74" y="64" width="290" height="166" rx="36" fill="#13294B"/>
+        <g stroke="#2A4B7C" stroke-width="6" stroke-linecap="round"><line x1="106" y1="80" x2="106" y2="214"/><line x1="136" y1="80" x2="136" y2="214"/><line x1="166" y1="80" x2="166" y2="214"/><line x1="196" y1="80" x2="196" y2="214"/><line x1="226" y1="80" x2="226" y2="214"/><line x1="256" y1="80" x2="256" y2="214"/><line x1="286" y1="80" x2="286" y2="214"/><line x1="316" y1="80" x2="316" y2="214"/></g>
+        <rect x="164" y="26" width="110" height="44" rx="12" fill="#2A4B7C"/>
+        <rect x="160" y="118" width="116" height="58" rx="10" fill="#fff"/>
+        <text x="218" y="143" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="16" font-weight="700" fill="#0B1F3A" data-text="typeLabel"></text>
+        <text x="218" y="163" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="500" fill="#44597A" data-text="rpmLabel"></text>
+        <rect x="354" y="92" width="50" height="118" rx="20" fill="#2A4B7C"/>
+        <rect x="400" y="134" width="96" height="34" rx="10" fill="#F2A900"/>
+        <line class="shaft" data-shaft x1="406" y1="151" x2="490" y2="151" stroke="#0B1F3A" stroke-width="4" stroke-dasharray="7 7"/>
+      </svg>
+      <div class="vb-pills">
+        <span><strong data-text="f_speed"></strong> rpm</span>
+        <span><strong data-text="f_torque"></strong> N·m</span>
+        <span><strong data-text="f_wear"></strong> min wear</span>
+        <span>Loaded: <strong data-text="sampleLabel"></strong></span>
+      </div>
+    </div>
+
+    <section class="vb-read" data-page="check" aria-labelledby="vb-readings">
+    <div class="vb-read-head">
+      <h2 id="vb-readings">Equipment readings</h2>
+      <span class="vb-hint">Type or drag · <b>amber</b> = also used by the power dial</span>
+    </div>
+    <div class="vb-grid" id="vb-grid"></div>
+  </section>
+
+    <section class="vb-read vb-why" data-page="why" aria-label="Why this estimate">
+      <span class="vb-hint" id="why-src">Calculated with the same model file</span>
+      <div class="vb-why-grid">
+        <div>
+          <h3>What moved the estimate</h3>
+          <p class="vb-note">If only that reading went back to Baseline. <span class="key up">Raises</span> <span class="key down">Lowers</span></p>
+          <ol class="vb-moves" id="why-list" aria-live="polite"></ol>
+        </div>
+        <div>
+          <h3 id="sweep-title">Change one reading</h3>
+          <div class="vb-seg vb-seg-sm" role="group" aria-label="Reading to vary" id="sweep-pick"></div>
+          <div class="vb-sweep" id="sweep"></div>
+          <p class="vb-note" id="sweep-text" aria-live="polite"></p>
+        </div>
+      </div>
+      <p class="vb-note">One reading at a time. Readings can interact.</p>
+    </section>
+
+      <section class="vb-result vb-result-wide" data-page="why" aria-labelledby="dial-title">
+        <div class="vb-kicker"><h2 id="dial-title">Estimated mechanical power · not the model</h2><span class="vb-src">Speed × torque only</span></div>
+        <div data-dial="b" style="max-width:300px;width:100%;margin:0 auto"></div>
+        <div class="vb-legend"><span><i style="background:#1F5FD1"></i>Reference range 3,500–8,500 W</span><span><i style="background:#F2A900"></i>Outside range</span></div>
+        <div class="vb-out" aria-live="polite">
+          <div class="vb-power"><span data-text="power" style="font-size:inherit;color:inherit;margin:0"></span><span>W</span></div>
+          <span class="vb-chip"><i></i><span data-text="status"></span></span>
+
+        </div>
+        <div class="vb-cmp">
+          <div class="vb-cmp-head"><h3>Compare with baseline</h3><span class="vb-delta"><span data-text="diff"></span> · <span data-text="pct"></span></span></div>
+          <div class="vb-lbl"><span>Baseline</span><strong><span data-text="base"></span> W</strong></div>
+          <div class="vb-t"><i class="bar-fill" data-bar="base" style="background:#8FB0E6"></i></div>
+          <div class="vb-lbl"><span>This reading</span><strong><span data-text="power"></span> W</strong></div>
+          <div class="vb-t"><i class="bar-fill" data-bar="cur" style="background:#F2A900"></i></div>
+        </div>
+      </section>
+    </div>
+
+    <div class="vb-side" data-page="check why">
+      <section class="vb-ml" id="ml-card" aria-labelledby="ml-title" data-flag="no">
+        <div class="vb-kicker"><h2 id="ml-title">Failure risk estimate · machine-learning model</h2><span class="vb-src" id="ml-source">In-browser model</span></div>
+        <div aria-live="polite" style="display:flex;flex-direction:column;gap:12px">
+          <div class="vb-prob" id="ml-prob">–<span>% chance</span></div>
+          <div class="vb-meter" aria-hidden="true"><i id="ml-bar"></i><b id="ml-mark" title="Flag threshold"></b></div>
+          <div class="vb-scale2" aria-hidden="true"><span>0%</span><span id="ml-thr-label">Flag at –</span><span>100%</span></div>
+          <span class="vb-flag" id="ml-flag"><i></i><span id="ml-flag-text">–</span></span>
+          <p id="ml-sentence" class="sr"></p>
+          <p class="vb-sim" id="ml-sim"><b>Simulated data</b> · for learning and testing, not real maintenance decisions.</p>
+          <div class="vb-cmp2" id="cmp2">
+            <div class="vb-cmp2-head"><h3>Side-by-side</h3><button type="button" id="pin-btn">Pin these readings</button></div>
+            <div class="vb-cmp2-row"><span class="who" id="cmp-a-name">–</span><span class="t"><i id="cmp-a-bar"></i><b class="thr"></b></span><strong id="cmp-a-val">–</strong></div>
+            <div class="vb-cmp2-row"><span class="who">Now</span><span class="t"><i id="cmp-b-bar"></i><b class="thr"></b></span><strong id="cmp-b-val">–</strong></div>
+            <p id="cmp-text" aria-live="polite"></p>
+          </div>
+        </div>
+      </section>
+
+
+    </div>
+  </div>
+
+
+
+  <section class="vb-about" data-page="about" aria-labelledby="about-title">
+    <h1 id="about-title">About this tool</h1>
+    <div class="vb-about-grid">
+      <div class="vb-acard">
+        <h2>How to use it</h2>
+        <ol>
+          <li>Pick a preset or type six readings on <a href="index.html" data-go="check">Check</a>.</li>
+          <li>Read the score. At <b class="thr-txt">38%</b> or higher, it says <b>Flag for inspection</b>.</li>
+          <li>Open <a href="why.html" data-go="why">Why</a> to see which readings moved it.</li>
+        </ol>
+      </div>
+      <div class="vb-acard">
+        <h2>The model</h2>
+        <ul>
+          <li>Random forest, 100 trees, trained on the simulated <a href="https://doi.org/10.24432/C5HS5C">AI4I 2020</a> dataset (CC BY 4.0).</li>
+          <li>Uses the six readings plus power, temperature difference and tool wear × torque.</li>
+          <li>On held-out test data it caught <b id="ml-recall"></b> of failures, and <b id="ml-precision"></b> of its flags were real.</li>
+        </ul>
+      </div>
+      <div class="vb-acard">
+        <h2>Limits</h2>
+        <ul>
+          <li>Simulated data: not for real maintenance decisions.</li>
+          <li>Misses most tool-wear failures (2 of 10 on test).</li>
+          <li>Readings outside the training range get no score.</li>
+          <li>The power dial is physics (speed × torque), not the model.</li>
+        </ul>
+      </div>
+      <div class="vb-acard">
+        <h2>Links</h2>
+        <ul>
+          <li><a href="https://github.com/olgunayse/equipment-inspection">Source code and setup (GitHub)</a></li>
+          <li><a href="checkpoint/">Checkpoint design mockups</a></li>
+        </ul>
+        <p>CMPA 4304 · Project 02 · Ayse Olgundeney</p>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<a class="vb-mini" id="mini" href="#ml-card" aria-hidden="true" tabindex="-1"><span id="mini-prob">–</span><span id="mini-flag">–</span><span class="go">See result ↓</span></a>
+<script src="model/model.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

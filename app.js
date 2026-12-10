@@ -243,11 +243,10 @@
     var cross = [];
     for (var j = 1; j <= N; j++) if ((ys[j - 1] >= THR) !== (ys[j] >= THR)) cross.push(fmt((xs[j - 1] + xs[j]) / 2, f.dec));
     var lo = Math.min.apply(null, ys), hi = Math.max.apply(null, ys);
-    var txt = 'With the other readings held where they are, moving ' + f.label.toLowerCase() + ' across ' + fmt(f.min, 0) + '–' + fmt(f.max, 0) + ' ' + f.unit +
-      ' gives estimates from ' + pct(lo) + '% to ' + pct(hi) + '%. ';
-    txt += cross.length ? 'It crosses the ' + THR_TXT + ' flag line near ' + cross.slice(0, 3).join(', ') + ' ' + f.unit + (cross.length > 3 ? ' and more' : '') + '.'
-                        : (hi < THR ? 'It never reaches the flag line.' : 'It stays above the flag line.');
-    txt += ' The dot is the current value (' + pct(cur) + '%).';
+    var txt = f.label + ' ' + fmt(f.min, 0) + '–' + fmt(f.max, 0) + ' ' + f.unit + ': ' + pct(lo) + '% to ' + pct(hi) + '%. ';
+    txt += cross.length ? 'Crosses the flag line near ' + cross.slice(0, 3).join(' and ') + ' ' + f.unit + (cross.length > 3 ? ' and more' : '') + '.'
+                        : (hi < THR ? 'Never reaches the flag line.' : 'Stays above the flag line.');
+    txt += ' Dot = now (' + pct(cur) + '%).';
     document.getElementById('sweep-text').textContent = txt;
   }
 
@@ -332,6 +331,7 @@
     });
     document.querySelectorAll('[data-range]').forEach(function (el) { el.value = state[el.dataset.range]; });
     runModel();
+    updateLinks();
   }
 
   // Typed values are checked, never silently clamped: a bad value shows an error instead of a result.
@@ -356,9 +356,44 @@
     else if (el.dataset.input) setTyped(el.dataset.input, el.value);
   });
 
+  // ---------- Pages: index.html (Check), why.html, about.html ----------
+  // Each page is its own file. The readings travel between pages in the link's query string,
+  // so Why explains the readings you entered on Check.
+  var PAGE = document.body.dataset.page || 'check';
+  var FILES = { check: 'index.html', why: 'why.html', about: 'about.html' };
+  document.querySelectorAll('[data-tab]').forEach(function (t) {
+    if (t.dataset.tab === PAGE) t.setAttribute('aria-current', 'page');
+  });
+  document.querySelectorAll('.thr-txt').forEach(function (e) { e.textContent = THR_TXT; });
+  function query() {
+    var q = FIELDS.map(function (f) { return f.key + '=' + encodeURIComponent(state[f.key]); });
+    q.push('type=' + state.type);
+    if (SAMPLES[state.sample]) q.push('preset=' + state.sample);
+    return '?' + q.join('&');
+  }
+  function updateLinks() {
+    var q = Object.keys(invalid).length ? '' : query();
+    document.querySelectorAll('[data-go]').forEach(function (a) { a.setAttribute('href', FILES[a.dataset.go] + q); });
+  }
+  (function readQuery() {
+    var params = new URLSearchParams(location.search), ok = true, next = {};
+    if (!params.has('torque')) return;
+    FIELDS.forEach(function (f) {
+      var v = Number(params.get(f.key));
+      if (!isFinite(v) || v < f.min || v > f.max || params.get(f.key) === null || params.get(f.key) === '') ok = false; else next[f.key] = v;
+    });
+    var t = params.get('type');
+    if (['L', 'M', 'H'].indexOf(t) === -1) ok = false; else next.type = t;
+    if (!ok) return;   // bad or edited link: keep the Low torque preset
+    Object.assign(state, next);
+    var p = params.get('preset');
+    state.sample = SAMPLES[p] ? p : 'custom';
+  })();
+
   // ---------- Start: use the FastAPI backend when the page is served by it ----------
   function start() {
-    pinFrom(SAMPLES.low.label + ' preset');
+    pinFrom(SAMPLES[state.sample] ? SAMPLES[state.sample].label + ' preset' : 'Baseline preset');
+    if (!SAMPLES[state.sample]) { var cur = Object.assign({}, state); Object.assign(state, SAMPLES.baseline); pinFrom('Baseline preset'); Object.assign(state, cur); }
     update();
     requestAnimationFrame(function () { requestAnimationFrame(function () { ready = true; update(); }); });
   }

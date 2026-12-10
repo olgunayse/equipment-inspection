@@ -4,7 +4,7 @@ These were run on the files in this repo. The raw browser output is in `browser_
 
 ## 1. API and model tests: `python -m pytest tests -q`
 
-**9 passed.** The tests cover:
+**10 passed.** The tests cover:
 
 - health
 - the Low torque preset
@@ -14,7 +14,8 @@ These were run on the files in this repo. The raw browser output is in `browser_
 - the lowest and highest allowed values being accepted
 - invalid input: torque 120, type "X", a missing air temperature, and tool wear −1 all return 422
 - the API scorer matching scikit-learn on all 2,000 test rows
-- the page and assets being served, including `/checkpoint/`
+- all three pages and the assets being served, including `/checkpoint/`
+- `why.html` and `about.html` matching `index.html` (generated, not hand-edited)
 
 The scorer matched scikit-learn with a largest difference of 5 × 10⁻⁷ and 0 flag changes at the 38% threshold.
 
@@ -53,6 +54,7 @@ I ran the same steps three ways: **offline** (`index.html` opened from disk), **
 
 Other results:
 
+- The **Check / Why / About** links open `index.html`, `why.html` and `about.html` in all three modes. After a manual entry, `why.html` showed the same 87.9% and "1,400 rpm · 60.0 N·m · 220 min wear", and going back to Check kept those readings. `about.html` shows the model figures (85% of failures caught, 81% of flags real).
 - The card label said **In-browser model** offline and Pages-style, and **FastAPI · /api/predict** when served by FastAPI.
 - Running in the browser, the scorer matched scikit-learn on all 2,000 test rows (largest difference 5 × 10⁻⁷, 0 flag changes) in all three modes.
 - There were no JavaScript errors and no failed requests in any mode. The Pages-style run allows its one expected `api/health` 404, since there is no API there. On `*.github.io` the page skips that probe.

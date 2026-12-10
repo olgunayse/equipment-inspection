@@ -79,5 +79,16 @@ def test_matches_sklearn():
 
 def test_serves_page_and_assets():
     assert "Predictive Equipment Failure Detection" in client.get("/").text
-    for path in ("/app.js", "/styles.css", "/model/model.js", "/checkpoint/"):
+    for path in ("/index.html", "/why.html", "/about.html", "/app.js", "/styles.css", "/model/model.js", "/checkpoint/"):
         assert client.get(path).status_code == 200, path
+
+
+def test_pages_are_generated_from_index():
+    root = Path(__file__).parent.parent
+    src = (root / "index.html").read_text(encoding="utf-8")
+    for name, page in (("why.html", "why"), ("about.html", "about")):
+        html = (root / name).read_text(encoding="utf-8")
+        assert f'<body data-page="{page}">' in html
+        # Same markup apart from the body tag, title and the generated-file comment.
+        strip = lambda h: [l for l in h.splitlines() if not l.startswith(("<body", "<title", "<!-- Generated"))]
+        assert strip(html) == strip(src), f"{name} is out of date: run python tools/make_pages.py"

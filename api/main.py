@@ -50,6 +50,21 @@ def index():
     return FileResponse(ROOT / "index.html")
 
 
+@app.get("/index.html")
+def index_file():
+    return FileResponse(ROOT / "index.html")
+
+
+@app.get("/why.html")
+def why_page():
+    return FileResponse(ROOT / "why.html")
+
+
+@app.get("/about.html")
+def about_page():
+    return FileResponse(ROOT / "about.html")
+
+
 @app.get("/styles.css")
 def css():
     return FileResponse(ROOT / "styles.css")

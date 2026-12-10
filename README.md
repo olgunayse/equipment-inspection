@@ -13,9 +13,19 @@ A web app that takes six machine readings and estimates whether they look like c
 
 ## What it does
 
+The app has three pages, linked from the top of every page:
+
+| Page | File | What's on it |
+|---|---|---|
+| **Check** | `index.html` | Presets, the six readings, and the score |
+| **Why** | `why.html` | What moved the estimate, the one-reading chart, and the power dial |
+| **About** | `about.html` | How to use it, the model, its limits, and links |
+
+The readings travel between pages in the link, so **Why** explains the readings you entered on **Check**.
+
 1. **Enter readings.** Load a preset (**Baseline**, **Low torque**, **High torque**) or type or drag the six readings: air temperature, process temperature, rotational speed, torque, tool wear, and product type (L, M, H).
 2. **Get an estimate.** The dark card shows the model's estimated chance of failure. Readings at or above **38%** are **flagged for inspection**. The 38% threshold was chosen from training data only (see [The model](#the-model)).
-3. **See why.** *What moved the estimate* shows how much the estimate changes when each reading alone is set back to the Baseline preset. *Change one reading* plots the estimate across one reading's full range, with the flag line marked.
+3. **See why** (Why tab). *What moved the estimate* shows how much the estimate changes when each reading alone is set back to the Baseline preset. *Change one reading* plots the estimate across one reading's full range, with the flag line marked.
 4. **Compare.** *Side-by-side* compares the current readings with the last preset you loaded, or with readings you pinned using **Pin these readings**.
 5. **Bad input is rejected.** A value outside the training data's range, or an empty value, turns the field orange and shows the allowed range. The model then gives **no estimate** until the value is fixed.
 
@@ -76,7 +86,7 @@ The response (shortened) has `"failure_probability": 0.72175…` (shown on the p
 ## Quick example: what to try (about 2 minutes)
 
 1. Open the demo. It starts on **Low torque**: **72.2%, flagged**. *What moved the estimate* puts **torque** at the top (+72.2 pts). At 12.8 N·m the machine delivers only 2,436 W. In the dataset's rules, that is a power failure.
-2. Click **High torque**: **34.1%, not flagged**. The **Side-by-side** panel shows Low torque 72.2% next to it. In *Change one reading*, pick **Rotational speed**. The estimate jumps above the flag line once speed passes about 1,400 rpm. At 65 N·m, that is where power goes over 9,000 W.
+2. Click **High torque**: **34.1%, not flagged**. The **Side-by-side** panel shows Low torque 72.2% next to it. Open the **Why** tab and, in *Change one reading*, pick **Rotational speed**. The estimate jumps above the flag line once speed passes about 1,400 rpm. At 65 N·m, that is where power goes over 9,000 W.
 3. Type these readings: air **302.0**, process **310.5**, speed **1400**, torque **60.0**, wear **220**, type **L**. The estimate is **87.9%, flagged**. Click **Pin these readings**, then change tool wear to **100**. The estimate drops to **22.5%**, and the side-by-side panel says it "fell 65.5 points and is no longer flagged."
 4. Type a torque of **120**. The field turns orange with "Must be 3–77 N·m", and there is no estimate.
 
@@ -120,7 +130,7 @@ python training/train.py
 
 ```bash
 python -m pip install -r requirements-dev.txt
-python -m pytest tests -q              # 9 API/model tests (no browser needed)
+python -m pytest tests -q              # 10 API/model tests (no browser needed)
 python tests/subtype_check.py          # catches by failure type on the test split
 python -m playwright install chromium  # once
 python tests/run_browser_check.py      # full browser run: offline, FastAPI, GitHub-Pages-style, phone width
@@ -135,6 +145,7 @@ Results from the last run are in [`tests/RESULTS.md`](tests/RESULTS.md), with sc
 | Project 01 | Project 02 |
 |---|---|
 | Random forest on the six readings, flag at 50% | Adds power, temperature difference, and wear × torque. Threshold of 38% tuned on training CV. Test: 58 of 68 caught (was 47), 14 false alarms (was 27) |
+| One long page with a lot of text | Three pages: `index.html` (Check), `why.html`, `about.html`; long explanations moved to About |
 | Score only | **What moved the estimate** and **Change one reading** chart |
 | Compare by remembering the last score | **Side-by-side** with the last preset or pinned readings |
 | Simulated-data notice only at the top of the page | Note **beside the score**, where it's read (peer review) |
@@ -150,7 +161,9 @@ The Project 01 version is tagged **`project-01`** in this repo (`git checkout pr
 ## Folder map
 
 ```
-index.html  styles.css  app.js     the app (HTML, CSS, vanilla JavaScript)
+index.html  styles.css  app.js     the app: Check page, styles, script
+why.html  about.html               Why and About pages (generated from index.html)
+tools/make_pages.py                regenerates why.html and about.html after editing index.html
 model/model.js, model/model.json   exported random forest (same 100 trees)
 api/main.py, api/predictor.py      FastAPI app + pure-Python scorer
 training/train.py                  model comparison, threshold tuning, export
